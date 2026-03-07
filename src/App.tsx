@@ -1,35 +1,65 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useEffect, useState } from 'react';
+import type { Session } from '@supabase/supabase-js';
+import { supabase } from './lib/supabase';
+import { LoginScreen } from './components/auth/LoginScreen';
+import { SaveSelect } from './components/save/SaveSelect';
+import { GameCanvas } from './components/canvas/GameCanvas';
+import { GameWorld } from './components/canvas/GameWorld';
+
+type AppScreen = 'login' | 'save-select' | 'game';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [session, setSession] = useState<Session | null>(null);
+  const [screen, setScreen] = useState<AppScreen>('login');
+  const [loading, setLoading] = useState(true);
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      setScreen(session ? 'save-select' : 'login');
+      setLoading(false);
+    });
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+      if (!session) {
+        setScreen('login');
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-gray-900">
+        <p className="text-white text-lg">Loading...</p>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    );
+  }
+
+  switch (screen) {
+    case 'login':
+      return <LoginScreen onLogin={() => setScreen('save-select')} />;
+    case 'save-select':
+      return (
+        <SaveSelect
+          session={session!}
+          onStartGame={() => setScreen('game')}
+          onLogout={async () => {
+            await supabase.auth.signOut();
+            setScreen('login');
+          }}
+        />
+      );
+    case 'game':
+      return (
+        <div className="w-full h-full relative">
+          <GameCanvas />
+          <GameWorld />
+        </div>
+      );
+  }
 }
 
-export default App
+export default App;
