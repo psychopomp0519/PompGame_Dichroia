@@ -12,7 +12,10 @@ interface UIStore {
   inspectorOpen: boolean;
   buildMenuOpen: boolean;
   recruitmentPanelOpen: boolean;
+  settingsOpen: boolean;
   notifications: Notification[];
+  placingBuildingId: string | null;
+  volume: number;
 
   selectUnit: (id: string | null) => void;
   selectBuilding: (id: string | null) => void;
@@ -21,8 +24,13 @@ interface UIStore {
   closeBuildMenu: () => void;
   toggleRecruitmentPanel: () => void;
   closeRecruitmentPanel: () => void;
+  toggleSettings: () => void;
+  closeSettings: () => void;
+  setVolume: (v: number) => void;
   pushNotification: (message: string) => void;
   dismissNotification: (id: string) => void;
+  startPlacing: (definitionId: string) => void;
+  cancelPlacing: () => void;
 }
 
 let notifCounter = 0;
@@ -33,7 +41,10 @@ export const useUIStore = create<UIStore>((set) => ({
   inspectorOpen: false,
   buildMenuOpen: false,
   recruitmentPanelOpen: false,
+  settingsOpen: false,
   notifications: [],
+  placingBuildingId: null,
+  volume: 80,
 
   selectUnit: (id) =>
     set({
@@ -61,6 +72,9 @@ export const useUIStore = create<UIStore>((set) => ({
   toggleRecruitmentPanel: () =>
     set((state) => ({ recruitmentPanelOpen: !state.recruitmentPanelOpen })),
   closeRecruitmentPanel: () => set({ recruitmentPanelOpen: false }),
+  toggleSettings: () => set((state) => ({ settingsOpen: !state.settingsOpen })),
+  closeSettings: () => set({ settingsOpen: false }),
+  setVolume: (v) => set({ volume: Math.max(0, Math.min(100, v)) }),
 
   pushNotification: (message) =>
     set((state) => {
@@ -77,4 +91,15 @@ export const useUIStore = create<UIStore>((set) => ({
     set((state) => ({
       notifications: state.notifications.filter((n) => n.id !== id),
     })),
+
+  startPlacing: (definitionId) =>
+    set({
+      placingBuildingId: definitionId,
+      buildMenuOpen: false,
+      selectedUnitId: null,
+      selectedBuildingId: null,
+      inspectorOpen: false,
+    }),
+
+  cancelPlacing: () => set({ placingBuildingId: null }),
 }));

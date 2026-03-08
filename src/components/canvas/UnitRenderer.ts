@@ -1,18 +1,29 @@
-import { Container, Graphics, Text } from 'pixi.js';
+import { Container, Graphics, Text, Ticker } from 'pixi.js';
 import { Personality, UnitState, type UnitInstance } from '../../types/unit';
 import { gradeColor } from '../../utils/color';
 import { TILE_SIZE } from '../../constants/tiles';
+import { UNIT_FRAMES } from '../../constants/pixelArtAssets';
 import { BASE_GATHER_DURATION } from '../../constants/balance';
+import { AnimatedPixelSprite } from '../../utils/animatedPixelArt';
 
 const UNIT_SIZE = TILE_SIZE - 4;
 
 export class UnitRenderer {
   readonly container: Container;
   private sprites: Map<string, Container> = new Map();
+  private animSprites: Map<string, AnimatedPixelSprite> = new Map();
+  private ticker: Ticker | null = null;
 
   constructor() {
     this.container = new Container();
     this.container.label = 'units';
+  }
+
+  setTicker(ticker: Ticker): void {
+    this.ticker = ticker;
+    for (const anim of this.animSprites.values()) {
+      anim.startAnimation(ticker);
+    }
   }
 
   addUnit(unit: UnitInstance) {
@@ -30,6 +41,11 @@ export class UnitRenderer {
       sprite.destroy({ children: true });
       this.sprites.delete(id);
     }
+    const anim = this.animSprites.get(id);
+    if (anim) {
+      if (this.ticker) anim.stopAnimation(this.ticker);
+      this.animSprites.delete(id);
+    }
   }
 
   updateUnit(unit: UnitInstance) {
@@ -39,14 +55,12 @@ export class UnitRenderer {
     sprite.x = unit.position.x;
     sprite.y = unit.position.y;
 
-    // Update visual state
-    const body = sprite.getChildByLabel('body') as Graphics;
-    if (body) {
-      body.clear();
-      body.roundRect(-UNIT_SIZE / 2, -UNIT_SIZE / 2, UNIT_SIZE, UNIT_SIZE, 4);
-      body.fill(this.getBodyColor(unit));
-      body.roundRect(-UNIT_SIZE / 2, -UNIT_SIZE / 2, UNIT_SIZE, UNIT_SIZE, 4);
-      body.stroke({
+    // Update personality border
+    const border = sprite.getChildByLabel('border') as Graphics;
+    if (border) {
+      border.clear();
+      border.roundRect(-UNIT_SIZE / 2 - 1, -UNIT_SIZE / 2 - 1, UNIT_SIZE + 2, UNIT_SIZE + 2, 4);
+      border.stroke({
         color: unit.personality === Personality.DARK ? 0xff4444 : 0xd4af37,
         width: 2,
       });
@@ -87,17 +101,23 @@ export class UnitRenderer {
     const container = new Container();
     container.label = unit.id;
 
-    // Body
-    const body = new Graphics();
-    body.label = 'body';
-    body.roundRect(-UNIT_SIZE / 2, -UNIT_SIZE / 2, UNIT_SIZE, UNIT_SIZE, 4);
-    body.fill(this.getBodyColor(unit));
-    body.roundRect(-UNIT_SIZE / 2, -UNIT_SIZE / 2, UNIT_SIZE, UNIT_SIZE, 4);
-    body.stroke({
+    // Animated sprite body
+    const frames = UNIT_FRAMES[unit.grade];
+    const anim = new AnimatedPixelSprite(frames, UNIT_SIZE, UNIT_SIZE);
+    anim.setAnchor(0.5, 0.5);
+    container.addChild(anim.container);
+    this.animSprites.set(unit.id, anim);
+    if (this.ticker) anim.startAnimation(this.ticker);
+
+    // Personality border overlay
+    const border = new Graphics();
+    border.label = 'border';
+    border.roundRect(-UNIT_SIZE / 2 - 1, -UNIT_SIZE / 2 - 1, UNIT_SIZE + 2, UNIT_SIZE + 2, 4);
+    border.stroke({
       color: unit.personality === Personality.DARK ? 0xff4444 : 0xd4af37,
       width: 2,
     });
-    container.addChild(body);
+    container.addChild(border);
 
     // Grade indicator (small dot)
     const dot = new Graphics();
@@ -129,19 +149,14 @@ export class UnitRenderer {
     return container;
   }
 
-  private getBodyColor(unit: UnitInstance): number {
-    if (unit.state === UnitState.DEAD) return 0x444444;
-    if (unit.personality === Personality.DARK) return 0x3a1a1a;
-
-    // Mix RGB into a tinted color
-    const r = Math.floor(unit.rgb.r * 0.6 + 40);
-    const g = Math.floor(unit.rgb.g * 0.4 + 40);
-    const b = Math.floor(unit.rgb.b * 0.4 + 40);
-    return (r << 16) | (g << 8) | b;
-  }
-
   destroy() {
+    if (this.ticker) {
+      for (const anim of this.animSprites.values()) {
+        anim.stopAnimation(this.ticker);
+      }
+    }
     this.container.destroy({ children: true });
     this.sprites.clear();
+    this.animSprites.clear();
   }
 }

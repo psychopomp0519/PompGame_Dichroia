@@ -17,6 +17,7 @@ export enum UnitState {
   WORKING = 'WORKING',
   FIGHTING = 'FIGHTING',
   RESTING = 'RESTING',
+  REVIVING = 'REVIVING',
   DEAD = 'DEAD',
 }
 

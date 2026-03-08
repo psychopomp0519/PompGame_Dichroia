@@ -12,6 +12,8 @@ interface GameStore {
   coreLevel: number;
   population: number;
   maxPopulation: number;
+  gameSpeed: number;
+  isVictory: boolean;
 
   advanceTick: (delta: number) => void;
   pause: () => void;
@@ -20,6 +22,8 @@ interface GameStore {
   addPopulationCapacity: (amount: number) => void;
   setPopulation: (count: number) => void;
   setCoreLevel: (level: number) => void;
+  setGameSpeed: (speed: number) => void;
+  setVictory: (v: boolean) => void;
 }
 
 export const useGameStore = create<GameStore>((set) => ({
@@ -32,10 +36,13 @@ export const useGameStore = create<GameStore>((set) => ({
   coreLevel: 1,
   population: 0,
   maxPopulation: 0,
+  gameSpeed: 1,
+  isVictory: false,
 
   advanceTick: (delta) =>
     set((state) => {
-      const newTimer = state.dayTimer + delta;
+      const scaledDelta = delta * state.gameSpeed;
+      const newTimer = state.dayTimer + scaledDelta;
       let timeOfDay = state.timeOfDay;
       let dayTimer = newTimer;
       let dayCount = state.dayCount;
@@ -69,4 +76,6 @@ export const useGameStore = create<GameStore>((set) => ({
 
   setPopulation: (count) => set({ population: count }),
   setCoreLevel: (level) => set({ coreLevel: level }),
+  setGameSpeed: (speed) => set({ gameSpeed: speed }),
+  setVictory: (v) => set({ isVictory: v }),
 }));

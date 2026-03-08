@@ -45,6 +45,15 @@ export const TOOL_DURABILITY = {
   T4: 200,
 } as const;
 
+// Resource regeneration (seconds per 1 unit restored)
+export const RESOURCE_REGEN_TIME: Record<string, number> = {
+  WOOD: 30,
+  STONE: 45,
+  LEAF: 25,
+  TWIG: 20,
+  LIGHT_FRUIT: 60,
+};
+
 // Revival
 export const REVIVAL_DURATION = 60;
 export const REVIVAL_SATIETY_RESTORE = 50;

@@ -1,0 +1,11 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' shape-rendering='crispEdges'>
+  <rect width='256' height='256' fill='#172015'/>
+  <rect x='4' y='4' width='248' height='248' fill='#2f4c29'/>
+  <rect x='22' y='30' width='34' height='22' fill='#5f934d'/><rect x='58' y='24' width='18' height='28' fill='#9fd274'/>
+  <rect x='92' y='45' width='44' height='24' fill='#3e6634'/><rect x='138' y='37' width='20' height='26' fill='#7caf5d'/>
+  <rect x='176' y='28' width='38' height='22' fill='#4b7a40'/><rect x='214' y='22' width='18' height='26' fill='#9dd06f'/>
+  <rect x='28' y='112' width='42' height='24' fill='#3e6634'/><rect x='88' y='104' width='28' height='20' fill='#5f934d'/><rect x='126' y='118' width='56' height='26' fill='#4b7a40'/><rect x='196' y='106' width='34' height='22' fill='#5f934d'/>
+  <rect x='40' y='172' width='50' height='28' fill='#3e6634'/><rect x='110' y='182' width='40' height='20' fill='#5f934d'/><rect x='160' y='168' width='48' height='24' fill='#4b7a40'/>
+  <rect x='38' y='208' width='16' height='8' fill='#9fd274' opacity='.55'/><rect x='115' y='154' width='12' height='8' fill='#9fd274' opacity='.55'/><rect x='198' y='198' width='14' height='8' fill='#9fd274' opacity='.55'/>
+  <rect x='0' y='0' width='256' height='8' fill='#27411f'/><rect x='0' y='248' width='256' height='8' fill='#27411f'/><rect x='0' y='0' width='8' height='256' fill='#27411f'/><rect x='248' y='0' width='8' height='256' fill='#27411f'/>
+</svg>

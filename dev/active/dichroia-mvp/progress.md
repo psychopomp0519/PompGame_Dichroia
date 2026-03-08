@@ -1,91 +1,100 @@
 # DICHROIA MVP - Development Progress
 
 ## Current Status
-- **Phase**: Epic 5 완료 (자원 채집 시스템)
-- **Last Updated**: 2026-03-07
+- **Phase**: Full feature implementation (v0.1.0) + UI redesign + bug fixes
+- **Version**: v0.1.1
+- **Last Updated**: 2026-03-08
 
-## Completed Tasks
+## v0.1.1 Changes (UI Redesign + Bug Fixes)
 
-### Epic 1: Project Setup
-- [x] 1.1 Install dependencies (pixi.js, zustand, tailwindcss, @supabase/supabase-js)
-- [x] 1.2 Configure Tailwind CSS
-- [x] 1.3 Folder structure
-- [x] 1.4 Type definitions (game, unit, resource, building, tool, enemy)
-- [x] 1.5 Utils (math, id, color)
-- [x] 1.6 Constants (balance, tiles, buildings)
-- [x] 1.7 Supabase client + .env
-- [x] 1.8 App shell (login -> save select -> game)
-- [x] 1.9 LoginScreen (Google OAuth + 이메일/비밀번호)
-- [x] 1.10 SaveSelect (3 slots, new/continue/delete)
+### Bug Fixes
+- [x] Fixed dead unit movement to bonfire (revival system was broken because DEAD units were skipped in movement loop)
+- [x] Fixed movement.ts to allow DEAD units to move toward bonfire while preserving DEAD state
+- [x] Integrated getToolGatherMultiplier into gathering.ts (tool gather speed bonus was defined but never used)
+- [x] Added REVIVING state label to UnitInspector STATE_LABELS
+- [x] Fixed GRADE_COLORS in UnitInspector to match actual grade enum values (GENESIS/HIGH_LIGHT/GENERAL/LOW_LIGHT/VOID)
+- [x] Fixed Unicode escape sequences in JSX text content (GameHUD, ControlBar) that would render as literal \uXXXX
 
-### Epic 2: Zustand Stores
-- [x] 2.1 useGameStore (tick, day/night cycle, pause, population)
-- [x] 2.2 useUnitStore (CRUD, personality flip)
-- [x] 2.3 useResourceStore (add/remove/consume, capacity)
-- [x] 2.4 useBuildingStore (CRUD, worker assignment)
-- [x] 2.5 useUIStore (selection, build menu, notifications)
-- [x] 2.6 useGameCanvasStore (pixi app, world container, camera)
+### UI Redesign (All 14 UI Components)
+- [x] **LoginScreen**: Gradient background, shimmer title, Google logo SVG, frosted glass form card
+- [x] **SaveSelect**: Staggered animations, visual slot cards, time-of-day color coding
+- [x] **GameHUD**: Slim glass bar, colored resource dots, Korean labels, day counter badge, time-of-day badge
+- [x] **UnitInspector**: Glass panel with purple accent, gradient stat bars with glow, grade/personality badges
+- [x] **BuildingInspector**: Consistent glass panel, tier badges, improved worker management UI, training progress
+- [x] **BuildMenu**: Floating glass panel, pill-shaped tier tabs, SVG icons for bonuses
+- [x] **ControlBar**: Pill-shaped glass container, personality button with cooldown overlay, SVG icons
+- [x] **NotificationPanel**: Slide-in animation, glass cards with left accent bar
+- [x] **RecruitmentPanel**: Centered modal with scaleIn animation, RGB gradient strips
+- [x] **SettingsPanel**: Glass modal, styled sections, keyboard-key badges
+- [x] **VictoryScreen**: Golden glow animation, floating particles, decorative corner borders
+- [x] **TutorialOverlay**: Visual novel dialog style, character portrait area
+- [x] **WorkshopPanel**: Clean tool cards, styled durability bars, recipe costs
+- [x] **AltarPanel**: Purple mystical theme, styled promotion UI
 
-### Epic 3: PixiJS Canvas + Tilemap
-- [x] 3.1 GameCanvas component (PixiJS Application mount)
-- [x] 3.2 TileMap class (generate + render 24x24 grid)
-- [x] 3.3 GameWorld component (tilemap + world container init)
-- [x] 3.4 Camera hook (zoom wheel + shift-drag pan)
-- [x] 3.5 Game loop hook (rAF + delta time)
+### CSS Additions (index.css)
+- [x] Added animations: fadeInUp, slideInRight, slideInLeft, slideInUp, scaleIn, shimmer, pulse-glow, float, notif-in, victory-glow
+- [x] Custom game-scrollbar styling
+- [x] Custom range input styling (volume slider)
 
-### Epic 4: Character Rendering + Movement
-- [x] 4.1 UnitRenderer class (PixiJS sprite with body, grade dot, name label)
-- [x] 4.2 ResourceNodeRenderer class (emoji label + capacity counter)
-- [x] 4.3 Map generator (ring-based resource placement)
-- [x] 4.4 Movement AI (linear movement toward target, arrival detection)
-- [x] 4.5 Wire renderers into GameWorld (unit + resource nodes on map)
-- [x] 4.6 Game loop movement processing (updateUnitMovement each frame)
-- [x] 4.7 Click-to-select unit + click-to-move interaction
-- [x] 4.8 Unit sync hook (store -> renderer visual updates)
+## Completed Features (v0.1.0)
 
-### Epic 5: Resource Gathering
-- [x] 5.1 useResourceNodeStore (node CRUD, harvest logic)
-- [x] 5.2 Gathering AI (range check, progress timer, harvest on complete)
-- [x] 5.3 Game loop gathering processing (gather + movement integrated)
-- [x] 5.4 Click resource node to command unit to gather
-- [x] 5.5 Gather progress bar on unit sprite
-- [x] 5.6 Resource node sync hook (store -> renderer visual updates)
-- [x] 5.7 UnitInstance type: added targetNodeId, gatherProgress fields
+### Core Systems
+- [x] Movement AI (linear pathfinding)
+- [x] Gathering system (range detection, progress timer, resource collection)
+- [x] Hunger system (satiety drain with RGB-scaled interval)
+- [x] Cooking system (LIGHT_FRUIT -> COOKED_FRUIT at cooking_station)
+- [x] Day/Night cycle (120s day, 10s dusk, 60s night)
+- [x] Combat system (DARK personality fights, damage formulas, tool ATK bonus)
+- [x] Enemy spawning (edge spawn during NIGHT, scaling by progress)
+- [x] Healing system (natural: 1 HP/10s idle, tent: 2 HP/5s resting)
+- [x] Resource regeneration (depleted nodes restore over time)
+- [x] Revival system (dead units -> bonfire, 60s + 1 COOKED_FRUIT)
+- [x] Training system (R/G/B mode, 15s, +1-5 random gain)
+- [x] Production system (smelter: iron ore -> ingot, dark extractor: auto dark shards)
+- [x] Tool durability (T1=20, T2=40, T3=80, T4=200 uses)
+- [x] Unit grading (Genesis/High Light/General/Low Light/Void by RGB total)
+- [x] Enemy scaling (S-curve based on progress score)
+- [x] Endgame (build Dimensional Ark to win)
 
-### Supabase
-- [x] .env created with project URL + anon key
-- [x] save_slots table + RLS policies created
+### Buildings (17 total)
+- [x] T1: Bonfire, Tent, Cooking Station, Basket, Recruitment Center
+- [x] T2: Stone Warehouse, Workshop, Training Ground, Well, Cabin
+- [x] T3: Smelter, Dark Extractor, Watchtower, Prism Refinery
+- [x] T4: Sun Lighthouse, Awakening Altar, Dimensional Ark
 
-### Auth Updates
-- [x] GitHub OAuth 제거
-- [x] 이메일/비밀번호 회원가입 + 로그인 추가
+### Tools (9 total)
+- [x] T1: Stone Axe, Stone Pickaxe
+- [x] T2: Iron Axe, Iron Pickaxe, Prism Lens
+- [x] T3: Reinforced Shield, Shadow Catalyst
+- [x] T4: Genesis Sword, Void Compass
 
-## All TypeScript type checks passing
+### Enemies (4 types)
+- [x] Cyan Slime (basic), Magenta Spore (fast), Yellow Beetle (tanky), Void Hound (boss)
 
-## Next Steps
-1. Epic 6: T1 건물 배치 (건설 메뉴 UI -> 그리드 배치)
-2. Epic 7: 포만감 시스템
-3. Epic 8: 밤/낮 + 전투
-4. UI: HeaderBar, UnitInspector, ControlBar, NotificationPanel
-5. 튜토리얼 (가온)
-6. 모집소 패널
+### Save/Load
+- [x] Full serialization of all stores
+- [x] Supabase cloud saves (3 slots)
+- [x] Manual save + auto-save on menu return
 
-## Backlog (나중에 개발할 기능)
-- 회원가입 시 비밀번호 확인란 추가
-- 비밀번호 입력 시 내용 확인 토글 버튼 (눈 아이콘)
-- Google 로그인 버튼에 Google 로고 아이콘 추가
+### UI Components (14 total)
+- [x] GameHUD, UnitInspector, BuildingInspector, BuildMenu
+- [x] ControlBar, NotificationPanel, RecruitmentPanel, TutorialOverlay
+- [x] SettingsPanel, VictoryScreen, WorkshopPanel, AltarPanel
+- [x] LoginScreen, SaveSelect
 
-## Files Created
-- `src/types/` -- game.ts, unit.ts, resource.ts, building.ts, tool.ts, enemy.ts
-- `src/utils/` -- math.ts, id.ts, color.ts
-- `src/constants/` -- balance.ts, tiles.ts, buildings.ts
-- `src/lib/supabase.ts`
-- `src/stores/` -- useGameStore, useUnitStore, useResourceStore, useBuildingStore, useUIStore, useGameCanvasStore, useResourceNodeStore
-- `src/components/auth/LoginScreen.tsx`
-- `src/components/save/SaveSelect.tsx`
-- `src/components/canvas/GameCanvas.tsx`, GameWorld.tsx, UnitRenderer.ts
-- `src/game/world/tilemap.ts`, mapGenerator.ts, resourceNodes.ts
-- `src/game/ai/movement.ts`, gathering.ts
-- `src/hooks/useCamera.ts`, useGameLoop.ts, useUnitSync.ts, useResourceNodeSync.ts
-- `.env`, `.env.example`
-- `CHANGELOG.md`
+### Pixel Art Assets
+- [x] 256x256 animated SVG assets (4-frame loop at 6fps)
+- [x] AnimatedPixelSprite utility for all renderers
+
+## Known Minor Issues
+- Module-level timers (revival, training, production, healing) not serialized in saves - restart from 0 on load
+- Chunk size warning (780KB main bundle) - could benefit from code splitting
+- Well and Watchtower buildings defined but effects not fully implemented
+
+## Backlog
+- Sound/music system
+- Multiplayer (Supabase, shared board, boss co-op) - v0.8
+- Password confirm field on signup
+- Password visibility toggle (eye icon)
+- Performance tuning with many units/buildings
+- Gaon return quest line (endgame content)

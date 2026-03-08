@@ -1,0 +1,14 @@
+{
+  "format": "frame-sequence",
+  "frameCount": 4,
+  "defaultFps": 6,
+  "notes": "256x256 single-tile base. Multi-tile assets scale by tile count.",
+  "groups": {
+    "tiles": ["grass", "dirt", "water", "stone-floor"],
+    "units": ["general-base", "genesis-base"],
+    "resources": ["twig", "twig-depleted", "wood", "wood-depleted", "stone", "stone-depleted", "leaf", "leaf-depleted", "light-fruit", "light-fruit-depleted"],
+    "buildings": ["bonfire", "tent", "cooking-station", "basket", "recruitment-center"],
+    "enemies": ["cyan-slime"],
+    "ui": ["night-overlay", "building-ghost-valid", "building-ghost-invalid"]
+  }
+}

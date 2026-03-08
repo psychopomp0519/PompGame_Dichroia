@@ -29,4 +29,5 @@ export interface ResourceNodeInstance {
   maxCapacity: number;
   isRegenerating: boolean;
   regenTimer: number;
+  regenTime: number;
 }

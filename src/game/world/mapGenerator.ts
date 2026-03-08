@@ -1,5 +1,6 @@
 import { ResourceType, type ResourceNodeInstance } from '../../types/resource';
 import { TILE_SIZE } from '../../constants/tiles';
+import { RESOURCE_REGEN_TIME } from '../../constants/balance';
 import { generateId } from '../../utils/id';
 import { randomInt } from '../../utils/math';
 
@@ -61,6 +62,7 @@ export function generateMap(config: MapGenConfig): MapGenResult {
         maxCapacity: rule.capacity,
         isRegenerating: false,
         regenTimer: 0,
+        regenTime: RESOURCE_REGEN_TIME[rule.type] ?? 30,
       });
 
       placed++;

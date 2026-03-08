@@ -6,7 +6,6 @@ import { TILE_SIZE } from '../../constants/tiles';
 const ARRIVAL_THRESHOLD = 2;
 
 export function updateUnitMovement(unit: UnitInstance, delta: number): Partial<UnitInstance> | null {
-  if (unit.state === UnitState.DEAD) return null;
   if (!unit.targetPosition) return null;
   if (unit.state === UnitState.WORKING || unit.state === UnitState.FIGHTING) return null;
 

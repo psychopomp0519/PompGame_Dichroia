@@ -21,4 +21,5 @@ export interface EnemyInstance {
   targetPosition: { x: number; y: number } | null;
   hp: number;
   maxHp: number;
+  attack: number;
 }

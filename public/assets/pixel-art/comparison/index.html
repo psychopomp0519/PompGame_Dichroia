@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Art Size Comparison</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #11151b;
+        --panel: #1a212b;
+        --line: #2b3440;
+        --text: #e9e2d1;
+        --muted: #9aa6b2;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "IBM Plex Sans KR", "Pretendard", sans-serif;
+        background: radial-gradient(circle at top, #223043, var(--bg) 55%);
+        color: var(--text);
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 24px 64px;
+      }
+      h1 { margin: 0 0 8px; font-size: 28px; }
+      p { margin: 0 0 24px; color: var(--muted); }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(0,0,0,.08)), var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 20px;
+      }
+      .label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 14px;
+      }
+      .label strong { font-size: 18px; }
+      .label span { color: var(--muted); font-size: 13px; }
+      .viewer {
+        display: grid;
+        place-items: center;
+        min-height: 360px;
+        border-radius: 14px;
+        background:
+          linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.03) 75%),
+          linear-gradient(45deg, rgba(255,255,255,.03) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.03) 75%),
+          #0f1318;
+        background-size: 24px 24px;
+        background-position: 0 0, 12px 12px;
+      }
+      img {
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        width: min(100%, 320px);
+        height: auto;
+        border: 1px solid rgba(255,255,255,.06);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>픽셀아트 해상도 비교</h1>
+      <p>같은 General 유닛을 128x128과 256x256로 각각 다시 그린 시안입니다.</p>
+      <div class="grid">
+        <section class="card">
+          <div class="label">
+            <strong>128x128</strong>
+            <span>중간 디테일 / 가벼운 제작 비용</span>
+          </div>
+          <div class="viewer">
+            <img src="./general-base-128.svg" alt="General unit 128x128 sample" />
+          </div>
+        </section>
+        <section class="card">
+          <div class="label">
+            <strong>256x256</strong>
+            <span>고디테일 / 제작 비용 증가</span>
+          </div>
+          <div class="viewer">
+            <img src="./general-base-256.svg" alt="General unit 256x256 sample" />
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -2,6 +2,7 @@ import { UnitState, type UnitInstance } from '../../types/unit';
 import type { ResourceNodeInstance } from '../../types/resource';
 import { distance } from '../../utils/math';
 import { BASE_GATHER_DURATION } from '../../constants/balance';
+import { getToolGatherMultiplier } from '../systems/durability';
 
 const GATHER_RANGE = 20;
 
@@ -42,9 +43,11 @@ export function updateGathering(
   }
 
   // In range - start/continue working
+  const gatherMultiplier = getToolGatherMultiplier(unit.id);
+  const gatherDuration = BASE_GATHER_DURATION / gatherMultiplier;
   const newProgress = unit.gatherProgress + delta;
 
-  if (newProgress >= BASE_GATHER_DURATION) {
+  if (newProgress >= gatherDuration) {
     // Gathering complete
     return {
       unitUpdate: {
