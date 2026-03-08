@@ -1,6 +1,5 @@
 import { useBuildingStore } from '../../stores/useBuildingStore';
 import { useResourceStore } from '../../stores/useResourceStore';
-import { useUIStore } from '../../stores/useUIStore';
 import { ResourceType } from '../../types/resource';
 
 const PRODUCTION_INTERVAL = 10; // seconds between each production cycle

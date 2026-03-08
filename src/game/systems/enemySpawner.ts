@@ -10,7 +10,7 @@ const SPAWN_INTERVAL = 15; // seconds between spawns during night
 export function shouldSpawnEnemy(
   timeOfDay: TimeOfDay,
   dayTimer: number,
-  dayCount: number,
+  _dayCount: number,
   currentEnemyCount: number,
   lastSpawnTime: number,
 ): boolean {

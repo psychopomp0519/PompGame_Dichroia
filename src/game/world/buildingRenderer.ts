@@ -1,4 +1,4 @@
-import { Container, Graphics, Text, Ticker } from 'pixi.js';
+import { Container, Text, Ticker } from 'pixi.js';
 import { TILE_SIZE } from '../../constants/tiles';
 import { BUILDING_DEFINITIONS } from '../../constants/buildings';
 import { BUILDING_FRAMES, UI_FRAMES } from '../../constants/pixelArtAssets';

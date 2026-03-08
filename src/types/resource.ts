@@ -1,17 +1,18 @@
-export enum ResourceType {
-  WOOD = 'WOOD',
-  STONE = 'STONE',
-  LEAF = 'LEAF',
-  VINE = 'VINE',
-  TWIG = 'TWIG',
-  LIGHT_FRUIT = 'LIGHT_FRUIT',
-  COOKED_FRUIT = 'COOKED_FRUIT',
-  DARK_SHARD = 'DARK_SHARD',
-  IRON_ORE = 'IRON_ORE',
-  IRON_INGOT = 'IRON_INGOT',
-  CLOTH = 'CLOTH',
-  LEATHER = 'LEATHER',
-}
+export const ResourceType = {
+  WOOD: 'WOOD',
+  STONE: 'STONE',
+  LEAF: 'LEAF',
+  VINE: 'VINE',
+  TWIG: 'TWIG',
+  LIGHT_FRUIT: 'LIGHT_FRUIT',
+  COOKED_FRUIT: 'COOKED_FRUIT',
+  DARK_SHARD: 'DARK_SHARD',
+  IRON_ORE: 'IRON_ORE',
+  IRON_INGOT: 'IRON_INGOT',
+  CLOTH: 'CLOTH',
+  LEATHER: 'LEATHER',
+} as const;
+export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType];
 
 export interface ResourceNodeDefinition {
   type: ResourceType;

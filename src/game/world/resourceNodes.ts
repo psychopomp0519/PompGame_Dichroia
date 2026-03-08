@@ -1,5 +1,5 @@
 import { Container, Text, Ticker } from 'pixi.js';
-import { ResourceType, type ResourceNodeInstance } from '../../types/resource';
+import { type ResourceNodeInstance } from '../../types/resource';
 import { TILE_SIZE } from '../../constants/tiles';
 import { RESOURCE_FRAMES, DEPLETED_RESOURCE_FRAMES } from '../../constants/pixelArtAssets';
 import { AnimatedPixelSprite } from '../../utils/animatedPixelArt';

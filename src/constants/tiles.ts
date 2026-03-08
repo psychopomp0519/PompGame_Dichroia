@@ -1,11 +1,12 @@
 export const TILE_SIZE = 32;
 
-export enum TileType {
-  GRASS = 'GRASS',
-  DIRT = 'DIRT',
-  WATER = 'WATER',
-  STONE_FLOOR = 'STONE_FLOOR',
-}
+export const TileType = {
+  GRASS: 'GRASS',
+  DIRT: 'DIRT',
+  WATER: 'WATER',
+  STONE_FLOOR: 'STONE_FLOOR',
+} as const;
+export type TileType = (typeof TileType)[keyof typeof TileType];
 
 // Placeholder colors for tiles (will be replaced with pixel art sprites)
 export const TILE_COLORS: Record<TileType, number> = {

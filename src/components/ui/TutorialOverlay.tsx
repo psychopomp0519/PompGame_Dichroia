@@ -5,7 +5,6 @@ import { useBuildingStore } from '../../stores/useBuildingStore';
 import { useUnitStore } from '../../stores/useUnitStore';
 import { useUIStore } from '../../stores/useUIStore';
 import { useRecruitmentStore } from '../../stores/useRecruitmentStore';
-import { useGameStore } from '../../stores/useGameStore';
 import { BUILDING_DEFINITIONS } from '../../constants/buildings';
 import { INITIAL_MAP_SIZE } from '../../constants/balance';
 import { TILE_SIZE } from '../../constants/tiles';
@@ -14,7 +13,7 @@ import { UnitGrade, Personality, UnitState } from '../../types/unit';
 import { randomInt } from '../../utils/math';
 
 const STEP_MESSAGES: Record<
-  Exclude<TutorialStep, TutorialStep.FINISHED>,
+  Exclude<TutorialStep, typeof TutorialStep.FINISHED>,
   { text: string; buttonLabel?: string; skippable?: boolean }
 > = {
   [TutorialStep.WELCOME]: {

@@ -1,11 +1,12 @@
-import { ResourceType } from './resource';
+import type { ResourceType } from './resource';
 
-export enum BuildingTier {
-  T1 = 1,
-  T2 = 2,
-  T3 = 3,
-  T4 = 4,
-}
+export const BuildingTier = {
+  T1: 1,
+  T2: 2,
+  T3: 3,
+  T4: 4,
+} as const;
+export type BuildingTier = (typeof BuildingTier)[keyof typeof BuildingTier];
 
 export interface Recipe {
   resource: ResourceType;

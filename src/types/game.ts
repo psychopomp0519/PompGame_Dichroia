@@ -1,15 +1,17 @@
-export enum GamePhase {
-  DAWN = 'DAWN',
-  SPECTRUM = 'SPECTRUM',
-  INDUSTRIAL = 'INDUSTRIAL',
-  DICHROIA = 'DICHROIA',
-}
+export const GamePhase = {
+  DAWN: 'DAWN',
+  SPECTRUM: 'SPECTRUM',
+  INDUSTRIAL: 'INDUSTRIAL',
+  DICHROIA: 'DICHROIA',
+} as const;
+export type GamePhase = (typeof GamePhase)[keyof typeof GamePhase];
 
-export enum TimeOfDay {
-  DAY = 'DAY',
-  DUSK = 'DUSK',
-  NIGHT = 'NIGHT',
-}
+export const TimeOfDay = {
+  DAY: 'DAY',
+  DUSK: 'DUSK',
+  NIGHT: 'NIGHT',
+} as const;
+export type TimeOfDay = (typeof TimeOfDay)[keyof typeof TimeOfDay];
 
 export interface GameState {
   tick: number;

@@ -1,9 +1,10 @@
-export enum EnemyType {
-  CYAN_SLIME = 'CYAN_SLIME',
-  MAGENTA_SPORE = 'MAGENTA_SPORE',
-  YELLOW_BEETLE = 'YELLOW_BEETLE',
-  VOID_HOUND = 'VOID_HOUND',
-}
+export const EnemyType = {
+  CYAN_SLIME: 'CYAN_SLIME',
+  MAGENTA_SPORE: 'MAGENTA_SPORE',
+  YELLOW_BEETLE: 'YELLOW_BEETLE',
+  VOID_HOUND: 'VOID_HOUND',
+} as const;
+export type EnemyType = (typeof EnemyType)[keyof typeof EnemyType];
 
 export interface EnemyDefinition {
   type: EnemyType;

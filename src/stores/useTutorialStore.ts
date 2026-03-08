@@ -1,13 +1,14 @@
 import { create } from 'zustand';
 
-export enum TutorialStep {
-  WELCOME = 'WELCOME',
-  GATHER = 'GATHER',
-  BUILD = 'BUILD',
-  FEED = 'FEED',
-  COMPLETE = 'COMPLETE',
-  FINISHED = 'FINISHED',
-}
+export const TutorialStep = {
+  WELCOME: 'WELCOME',
+  GATHER: 'GATHER',
+  BUILD: 'BUILD',
+  FEED: 'FEED',
+  COMPLETE: 'COMPLETE',
+  FINISHED: 'FINISHED',
+} as const;
+export type TutorialStep = (typeof TutorialStep)[keyof typeof TutorialStep];
 
 const STEP_ORDER: TutorialStep[] = [
   TutorialStep.WELCOME,

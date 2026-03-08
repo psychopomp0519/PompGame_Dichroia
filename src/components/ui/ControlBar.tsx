@@ -8,7 +8,7 @@ import { DARK_MODE_DURATION } from '../../constants/balance';
 export function ControlBar() {
   const flipAllPersonality = useUnitStore((s) => s.flipAllPersonality);
   const units = useUnitStore((s) => s.units);
-  const isPaused = useGameStore((s) => s.isPaused);
+
   const toggleRecruitmentPanel = useUIStore((s) => s.toggleRecruitmentPanel);
   const toggleSettings = useUIStore((s) => s.toggleSettings);
 

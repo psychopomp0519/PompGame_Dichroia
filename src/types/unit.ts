@@ -1,25 +1,28 @@
-export enum UnitGrade {
-  GENESIS = 'GENESIS',
-  HIGH_LIGHT = 'HIGH_LIGHT',
-  GENERAL = 'GENERAL',
-  LOW_LIGHT = 'LOW_LIGHT',
-  VOID = 'VOID',
-}
+export const UnitGrade = {
+  GENESIS: 'GENESIS',
+  HIGH_LIGHT: 'HIGH_LIGHT',
+  GENERAL: 'GENERAL',
+  LOW_LIGHT: 'LOW_LIGHT',
+  VOID: 'VOID',
+} as const;
+export type UnitGrade = (typeof UnitGrade)[keyof typeof UnitGrade];
 
-export enum Personality {
-  LIGHT = 'LIGHT',
-  DARK = 'DARK',
-}
+export const Personality = {
+  LIGHT: 'LIGHT',
+  DARK: 'DARK',
+} as const;
+export type Personality = (typeof Personality)[keyof typeof Personality];
 
-export enum UnitState {
-  IDLE = 'IDLE',
-  MOVING = 'MOVING',
-  WORKING = 'WORKING',
-  FIGHTING = 'FIGHTING',
-  RESTING = 'RESTING',
-  REVIVING = 'REVIVING',
-  DEAD = 'DEAD',
-}
+export const UnitState = {
+  IDLE: 'IDLE',
+  MOVING: 'MOVING',
+  WORKING: 'WORKING',
+  FIGHTING: 'FIGHTING',
+  RESTING: 'RESTING',
+  REVIVING: 'REVIVING',
+  DEAD: 'DEAD',
+} as const;
+export type UnitState = (typeof UnitState)[keyof typeof UnitState];
 
 export interface RGB {
   r: number;
