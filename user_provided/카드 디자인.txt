@@ -1,0 +1,93 @@
+import React from 'react';
+
+const DualanceCard = ({ 
+  name = "Gaon", 
+  level = 1, 
+  r = 210, 
+  g = 40, 
+  b = 30, 
+  isDark = false,
+  description = "Skilled Blacksmith: Tool crafting speed +40%" 
+}) => {
+  
+  // 레이더 차트 좌표 계산 함수 (중심: 100, 165)
+  // 각 수치(0~255)를 반지름 최대 45px로 환산
+  const calculatePoint = (value, angle) => {
+    const radius = (value / 255) * 45;
+    const x = 100 + radius * Math.cos((angle - 90) * (Math.PI / 180));
+    const y = 165 + radius * Math.sin((angle - 90) * (Math.PI / 180));
+    return `${x},${y}`;
+  };
+
+  const points = `${calculatePoint(r, 0)} ${calculatePoint(g, 120)} ${calculatePoint(b, 240)}`;
+
+  // 색상 테마 설정
+  const theme = {
+    bg: isDark ? "#1a0b0b" : "#ffffff",
+    border: isDark ? "#ff4d4d" : "#d4af37",
+    text: isDark ? "#ffcccc" : "#333333",
+    accent: isDark ? "#4d0000" : "#f8f4e6",
+    radarFill: isDark ? "rgba(255, 0, 0, 0.4)" : "rgba(212, 175, 55, 0.3)"
+  };
+
+  return (
+    <div className="relative w-64 h-96 shadow-2xl transition-all duration-500 transform hover:scale-105">
+      <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" className="w-full h-full rounded-xl overflow-hidden">
+        {/* 카드 배경 및 테두리 */}
+        <rect x="2" y="2" width="196" height="316" rx="12" fill={theme.bg} stroke={theme.border} strokeWidth="4" />
+        
+        {/* 헤더 섹션: 레벨 & 이름 */}
+        <circle cx="25" cy="25" r="12" fill={theme.accent} stroke={theme.border} strokeWidth="1" />
+        <text x="25" y="29" textAnchor="middle" fontSize="10" fontWeight="bold" fill={theme.text}>{level}</text>
+        <text x="100" y="30" textAnchor="middle" fontSize="16" fontWeight="bold" fill={theme.text} letterSpacing="1">{name.toUpperCase()}</text>
+        
+        {/* 캐릭터 이미지 영역 (Placeholder) */}
+        <rect x="20" y="50" width="160" height="85" rx="6" fill={isDark ? "#331111" : "#fff9e6"} stroke={theme.border} strokeWidth="1" />
+        <text x="100" y="95" textAnchor="middle" fontSize="8" fill={theme.text} opacity="0.5">[ CHARACTER IMAGE ]</text>
+
+        {/* RGB 레이더 차트 가이드라인 */}
+        <circle cx="100" cy="165" r="45" fill="none" stroke={theme.text} strokeWidth="0.5" strokeDasharray="2,2" opacity="0.3" />
+        <line x1="100" y1="165" x2="100" y2="120" stroke={theme.text} strokeWidth="0.5" opacity="0.5" />
+        <line x1="100" y1="165" x2="140" y2="190" stroke={theme.text} strokeWidth="0.5" opacity="0.5" />
+        <line x1="100" y1="165" x2="60" y2="190" stroke={theme.text} strokeWidth="0.5" opacity="0.5" />
+        
+        {/* 실제 수치 레이더 폴리곤 */}
+        <polygon points={points} fill={theme.radarFill} stroke={theme.border} strokeWidth="1.5" />
+        
+        {/* RGB 라벨 */}
+        <text x="100" y="115" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#ff4d4d">RED</text>
+        <text x="150" y="200" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#4dff4d">GREEN</text>
+        <text x="50" y="200" textAnchor="middle" fontSize="8" fontWeight="bold" fill="#4d4dff">BLUE</text>
+
+        {/* 하단 아이콘 바 */}
+        <rect x="40" y="225" width="120" height="25" rx="12.5" fill={theme.accent} />
+        <g opacity="0.7">
+          <path d="M70 237l5 5 5-5" stroke={theme.text} fill="none" />
+          <path d="M100 237l5 5 5-5" stroke={theme.text} fill="none" />
+          <path d="M130 237l5 5 5-5" stroke={theme.text} fill="none" />
+        </g>
+
+        {/* 설명 영역 */}
+        <rect x="15" y="260" width="170" height="45" rx="4" fill={isDark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)"} />
+        <foreignObject x="20" y="265" width="160" height="35">
+          <div xmlns="http://www.w3.org/1999/xhtml" style={{ 
+            fontSize: '9px', 
+            color: theme.text, 
+            textAlign: 'center',
+            lineHeight: '1.2',
+            fontWeight: '500'
+          }}>
+            {isDark ? `DARK FORM: ${description}` : description}
+          </div>
+        </foreignObject>
+      </svg>
+      
+      {/* 어둠의 인격일 때 흐르는 효과 (CSS) */}
+      {isDark && (
+        <div className="absolute inset-0 rounded-xl pointer-events-none animate-pulse border-2 border-red-500 opacity-30 shadow-[0_0_15px_rgba(255,0,0,0.5)]"></div>
+      )}
+    </div>
+  );
+};
+
+export default DualanceCard;
